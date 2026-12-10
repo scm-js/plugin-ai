@@ -6,7 +6,7 @@
  * language in short. The server caches it as a system block, so `gatherReference`
  * memoises per scenario object and `buildReference` is deterministic over its input.
  */
-import type { PluginApi, Scenario } from "@scm-js/plugin-api";
+import type { PluginApi, ReadonlyScenario } from "@scm-js/plugin-api";
 import { scriptBridge } from "./script";
 
 export interface ReferenceParts {
@@ -152,7 +152,7 @@ export function buildReference(p: ReferenceParts): string {
   return out.join("\n");
 }
 
-const cache = new WeakMap<Scenario, { tileset: string; text: string }>();
+const cache = new WeakMap<ReadonlyScenario, { tileset: string; text: string }>();
 
 /** The block for the open map, built once per scenario object and tileset. */
 export function referenceFor(api: PluginApi): string | undefined {
